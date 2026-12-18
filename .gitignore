@@ -1,0 +1,17 @@
+# Python caches
+__pycache__/
+*.py[cod]
+.ruff_cache/
+
+# Captured Android environment data
+collect_android_env/android_env_*/
+android_env_*/
+
+# Captured Logcat logs
+stream_logcat/logcat_streams/
+logcat_streams/
+*.log
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

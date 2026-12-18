@@ -1,0 +1,829 @@
+/* Shared visual rhythm for the environment and live diagnostic panels. */
+body {
+  --a: var(--teal);
+  --radius: 16px;
+  --gutter: 20px;
+}
+body:not(.dark) {
+  --bg: #f2f6f8;
+  --ink: #152c3d;
+  --dim: #516779;
+  --edge: #dfe8ec;
+  --mint: #def5ef;
+}
+section,
+.metric,
+dialog {
+  box-shadow: 0 3px 12px #15334504;
+  border-radius: var(--radius);
+}
+section {
+  padding: 24px;
+}
+section > h2 {
+  font-weight: 650;
+  letter-spacing: 0.015em;
+  margin-bottom: 18px;
+}
+.kpis {
+  gap: var(--gutter);
+  margin-bottom: var(--gutter);
+}
+.hero {
+  background:
+    radial-gradient(ellipse at 90% 180%, #128878, transparent 65%),
+    linear-gradient(115deg, #10263b, #123c49);
+  padding: 24px 30px;
+}
+.hero svg {
+  max-height: 116px;
+}
+.hero h1 {
+  letter-spacing: -0.5px;
+}
+.metric {
+  position: relative;
+  padding: 16px 20px;
+}
+.metric b {
+  font-weight: 650;
+}
+aside {
+  scrollbar-width: thin;
+}
+nav a {
+  padding: 9px 12px;
+  font-weight: 500;
+}
+nav i {
+  opacity: 0.78;
+}
+aside small {
+  margin: 20px 12px 10px;
+}
+header {
+  gap: 8px;
+  box-shadow: 0 4px 15px #10344503;
+}
+header button,
+.btn {
+  font-size: 13px;
+  padding: 7px 11px;
+}
+button,
+.btn,
+nav a {
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+button:not(.primary):hover,
+.btn:hover {
+  background: var(--mint);
+}
+.ribbon,
+.plots,
+.film {
+  display: grid;
+  gap: 14px;
+  margin: 16px 0;
+}
+.ribbon {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  background: var(--bg);
+  padding: 14px 0;
+  gap: 0;
+}
+.ribbon div {
+  padding: 0 18px;
+}
+.ribbon div + div {
+  border-left: 1px solid var(--edge);
+}
+.ribbon b {
+  display: block;
+  font-size: clamp(17px, 1.5vw, 24px);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.plots {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.plot,
+.rank {
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  padding: 16px;
+}
+.plot b:before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  background: var(--series);
+  margin-right: 8px;
+  border-radius: 50%;
+}
+.plot strong {
+  font-size: 18px;
+}
+.plot svg {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+  cursor: crosshair;
+}
+.plot text {
+  fill: var(--dim);
+  font-size: 12px;
+}
+.plot circle {
+  stroke: var(--paper);
+  stroke-width: 1.5;
+}
+.plot small {
+  font-size: 12px;
+}
+.segments {
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 4px;
+}
+.segments button {
+  background: transparent;
+  border-color: transparent;
+  font-size: 13px;
+  padding: 6px 12px;
+}
+.segments [aria-pressed="true"] {
+  background: var(--paper);
+  border-color: var(--edge);
+  color: var(--teal);
+  font-weight: 600;
+  box-shadow: 0 1px 3px #1325360b;
+}
+.cursor {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 12px 0;
+  color: var(--ink);
+}
+.cursor input {
+  flex: 1;
+  accent-color: var(--teal);
+  cursor: pointer;
+  padding: 0;
+}
+.cursor output {
+  font:
+    600 14px Consolas,
+    monospace;
+  color: var(--teal);
+}
+.film {
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+.film button {
+  overflow: hidden;
+  padding: 0;
+  text-align: left;
+  border-radius: 10px;
+  cursor: zoom-in;
+}
+.film img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: contain;
+  background: #112b38;
+}
+.film span {
+  padding: 9px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: space-between;
+  font-size: 13px;
+}
+.film small {
+  font-size: 12px;
+}
+dialog:has(.zoom) {
+  width: min(95vw, 1680px);
+  max-width: none;
+  max-height: 96vh;
+}
+.zoom {
+  display: block;
+  width: 100%;
+  max-height: 72vh;
+  object-fit: contain;
+  background: #10263b;
+  border-radius: 8px;
+  margin: 10px 0;
+}
+.rank h3 {
+  margin: 0 0 6px;
+}
+.rank h3 small {
+  color: var(--teal);
+  float: right;
+  letter-spacing: 1px;
+}
+.rank button {
+  display: flex;
+  width: 100%;
+  padding: 10px 0;
+  position: relative;
+  justify-content: space-between;
+  border: 0;
+  border-radius: 0;
+  font-size: 13px;
+  gap: 12px;
+}
+.rank span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rank b {
+  flex: none;
+}
+.rank i {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  border-radius: 4px;
+  height: 3px;
+  background: #11a08d;
+}
+.rank:nth-child(2) i {
+  background: #537ae0;
+}
+.proc {
+  white-space: nowrap;
+}
+.proc td:nth-child(2) {
+  min-width: 0;
+}
+.proc td:first-child {
+  font:
+    13px Consolas,
+    monospace;
+  white-space: normal;
+  min-width: 180px;
+  max-width: 350px;
+}
+.proc td:nth-child(n + 5),
+.proc th:nth-child(n + 5) {
+  text-align: right;
+}
+.proc td:nth-child(5),
+.proc td:nth-child(6) {
+  font-weight: 600;
+}
+.scroll {
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+}
+.scroll th {
+  padding: 12px 10px;
+}
+#commands details {
+  border-top: 1px solid var(--edge);
+  margin: 0;
+}
+#commands summary {
+  font:
+    13px/1.65 Consolas,
+    monospace;
+  padding: 12px 0;
+}
+details[open] > summary {
+  font-weight: 600;
+}
+@media (max-width: 1190px) {
+  .film {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  body {
+    --gutter: 14px;
+  }
+  .plot,
+  .rank {
+    padding: 12px;
+  }
+  .ribbon div {
+    padding: 0 12px;
+  }
+}
+@media (max-width: 900px) {
+  aside {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    box-shadow: 0 2px 9px #13253609;
+  }
+  nav {
+    scrollbar-width: thin;
+  }
+  header {
+    box-shadow: none;
+  }
+  section {
+    padding: 17px;
+  }
+  .hero {
+    padding: 20px;
+  }
+  .ribbon {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 10px;
+  }
+  .ribbon div:nth-child(3) {
+    border-left: none;
+  }
+}
+@media (max-width: 740px) {
+  .plots {
+    grid-template-columns: 1fr;
+  }
+  .film {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .metric {
+    padding: 13px;
+  }
+  .plot strong {
+    font-size: 16px;
+  }
+  .plot text {
+    font-size: 15px;
+  }
+  body {
+    --gutter: 10px;
+  }
+  .hero {
+    padding: 18px;
+  }
+  .cursor {
+    gap: 6px;
+  }
+  .kpis {
+    margin-bottom: 14px;
+  }
+  header .line {
+    gap: 6px;
+  }
+}
+@media print {
+  .hero {
+    background: none;
+  }
+  .film {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .film button {
+    display: block !important;
+  }
+  .plot,
+  .rank,
+  .film {
+    break-inside: avoid;
+  }
+  .plots {
+    grid-template-columns: 1fr 1fr;
+  }
+  .rank button {
+    display: flex !important;
+  }
+  .cursor,
+  .segments {
+    display: none;
+  }
+  .proc,
+  .proc td:first-child {
+    white-space: normal;
+    font-size: 9px;
+    min-width: 0;
+  }
+  .proc th {
+    white-space: normal;
+  }
+  .proc th button {
+    padding: 0;
+  }
+  .plot strong {
+    font-size: 13px;
+  }
+  .scroll {
+    border: none;
+  }
+  .ribbon {
+    break-inside: avoid;
+  }
+  .ribbon b {
+    font-size: 14px;
+  }
+}
+
+/* Visual hierarchy and the trace inspector */
+body {
+  --radius: 14px;
+  --gutter: 16px;
+}
+header {
+  backdrop-filter: blur(16px);
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+}
+header b {
+  letter-spacing: 0.025em;
+}
+header button,
+.btn,
+.tools button,
+.tools select {
+  font-weight: 500;
+}
+aside {
+  padding-top: 21px;
+}
+aside > small:first-of-type {
+  font:
+    11px Consolas,
+    monospace;
+  letter-spacing: 2px;
+  margin: 9px 0 24px 54px;
+}
+nav a {
+  font-size: 13px;
+  gap: 10px;
+  margin: 2px 0;
+  padding: 9px 10px;
+}
+nav a.active {
+  box-shadow: inset 3px 0 var(--teal);
+}
+nav a svg {
+  flex: none;
+}
+.groupTitle {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--dim);
+  padding: 14px 10px 5px;
+}
+.navCount {
+  margin-left: auto;
+  font:
+    11px Consolas,
+    monospace;
+  background: var(--bg);
+  border-radius: 6px;
+  padding: 2px 5px;
+}
+#mode {
+  font-size: 12px;
+  border-top: 1px solid var(--edge);
+  padding-top: 16px;
+}
+.metric svg {
+  height: 32px;
+  width: 32px;
+  padding: 7px;
+  border-radius: 10px;
+  background: var(--mint);
+}
+.metric:nth-child(2) svg {
+  background: #537ae01c;
+  color: #537ae0;
+}
+.metric:nth-child(3) svg {
+  background: var(--amber);
+  color: var(--warn);
+}
+.metric:nth-child(4) svg {
+  background: #9966c81b;
+  color: #9966c8;
+}
+.metric label {
+  font-weight: 600;
+}
+.metric b {
+  letter-spacing: -0.03em;
+  line-height: 1.4;
+}
+section,
+.metric {
+  box-shadow:
+    0 2px 4px #133b4704,
+    0 7px 22px #14384d04;
+}
+section h2 {
+  letter-spacing: 0;
+  font-size: 18px;
+}
+section h2:before {
+  height: 19px;
+  background: var(--teal);
+}
+.session-head {
+  margin-bottom: 18px;
+}
+.session-head code {
+  font-weight: 600;
+  margin-left: 6px;
+}
+.review {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(290px, 1fr);
+  gap: 20px;
+}
+.stage {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  padding: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: zoom-in;
+  background: #112637 !important;
+  border: 1px solid #284350;
+}
+.stage img,
+#overlay,
+#overlay svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+#overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#frameTag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  font:
+    600 12px Consolas,
+    monospace;
+  color: white;
+  background: #102637dc;
+  padding: 6px 11px;
+  border-radius: 7px;
+}
+.frameControls {
+  margin-top: 12px;
+  gap: 7px;
+}
+.frameControls input {
+  flex: 1;
+  padding: 0;
+  accent-color: var(--teal);
+  cursor: pointer;
+}
+.frameControls button {
+  padding: 5px 11px;
+  min-height: 34px;
+  line-height: 1;
+  font-size: 13px;
+}
+#playFrames {
+  color: white;
+  background: var(--teal);
+  min-width: 64px;
+}
+.dark #playFrames {
+  color: var(--bg);
+}
+.frameControls output {
+  color: var(--dim);
+  font:
+    13px Consolas,
+    monospace;
+}
+.context {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-radius: 12px;
+  padding: 16px;
+  background: var(--bg);
+  border: 1px solid var(--edge);
+}
+.context h3 {
+  margin: 0;
+}
+.context > small {
+  font-size: 12px;
+}
+.runCounts {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 6px;
+  border-bottom: 1px solid var(--edge);
+  padding-bottom: 12px;
+}
+.runCounts small {
+  font-size: 12px;
+}
+.runCounts strong {
+  display: block;
+  font-size: 21px;
+  letter-spacing: -0.02em;
+}
+#stillMetrics {
+  flex: 1;
+  display: grid;
+  align-content: space-evenly;
+  gap: 5px;
+}
+#stillMetrics b {
+  font:
+    600 14px Consolas,
+    monospace;
+}
+#showTrace {
+  color: var(--teal);
+  border-color: color-mix(in srgb, var(--teal) 28%, var(--edge));
+  font-size: 13px;
+}
+#showTrace[aria-pressed="true"] {
+  background: var(--mint);
+}
+#gallery .film {
+  grid-template-columns: repeat(var(--frames), minmax(0, 1fr));
+  gap: 10px;
+}
+.film button[aria-pressed="true"] {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+  background: var(--mint);
+}
+.film button:hover img {
+  opacity: 0.85;
+}
+.film span {
+  padding: 8px;
+}
+.film b {
+  font-size: 12px;
+}
+.plot {
+  background: linear-gradient(
+    170deg,
+    color-mix(in srgb, var(--series) 5%, var(--paper)),
+    var(--paper) 62%
+  );
+}
+.plot .line strong {
+  font-size: 21px;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+.plot small {
+  display: block;
+  border-top: 1px solid var(--edge);
+  padding-top: 8px;
+}
+.cursor {
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--bg);
+}
+.rank {
+  counter-reset: pos;
+}
+.rank button {
+  align-items: center;
+  gap: 9px;
+  padding: 12px 0;
+}
+.rank button:before {
+  counter-increment: pos;
+  content: counter(pos, decimal-leading-zero);
+  font:
+    600 11px Consolas,
+    monospace;
+  color: var(--dim);
+}
+.rank button span {
+  margin-right: auto;
+}
+.rank b {
+  font-weight: 600;
+}
+.proc .meterCell {
+  background-image: linear-gradient(to right, #09ab881c var(--value), transparent var(--value));
+  background-size: 100% 74%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.proc .meterCell.rss {
+  background-image: linear-gradient(to right, #5279dc1f var(--value), transparent var(--value));
+}
+.emptyCell {
+  color: var(--dim);
+}
+.inc {
+  color: var(--warn);
+}
+.dec {
+  color: var(--teal);
+}
+.state {
+  background: var(--bg);
+  padding: 3px 7px;
+  border-radius: 6px;
+  color: var(--dim);
+  font:
+    600 12px Consolas,
+    monospace;
+}
+.state.running {
+  color: var(--teal);
+  background: var(--mint);
+}
+@media (max-width: 1100px) {
+  .review {
+    grid-template-columns: 1fr;
+  }
+  .context {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+  .context > div.line {
+    grid-row: 1;
+    grid-column: 1;
+  }
+  .runCounts {
+    grid-row: 1;
+    grid-column: 2;
+    border-bottom: 0;
+    padding: 0;
+  }
+  .context > small {
+    grid-column: 1/-1;
+  }
+  #gallery .film {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 900px) {
+  .groupTitle {
+    display: none;
+  }
+  aside {
+    padding-top: 6px;
+  }
+  nav a.active {
+    box-shadow: inset 0 -2px var(--teal);
+  }
+}
+@media (max-width: 620px) {
+  .context {
+    display: flex;
+    align-items: stretch;
+  }
+  #gallery .film {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .stage {
+    border-radius: 8px;
+  }
+  .frameControls button {
+    padding: 5px 8px;
+  }
+  .metric svg {
+    display: block;
+    width: 24px;
+    height: 24px;
+    padding: 4px;
+  }
+  .metric label {
+    gap: 4px;
+  }
+}
+@media print {
+  .review {
+    display: none;
+  }
+  .film button {
+    outline: 0 !important;
+  }
+  .plot {
+    break-inside: avoid;
+  }
+  .rank button:before {
+    display: none;
+  }
+}

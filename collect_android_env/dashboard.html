@@ -1,0 +1,1513 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="referrer" content="no-referrer" /><meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'"
+  />
+  <title>Android 环境报告</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      min-width: 0;
+    }
+    html {
+      scroll-padding-top: var(--anchor-top, 16px);
+    }
+    body {
+      --bg: #f4f6fa;
+      --paper: white;
+      --ink: #14273d;
+      --dim: #576c82;
+      --edge: #dfe6ee;
+      --teal: #00766c;
+      --mint: #e2f6f0;
+      --warn: #955008;
+      --amber: #fff2db;
+      --a: #325dba;
+      margin: 0;
+      font:
+        14px/1.65 "Segoe UI",
+        "Microsoft YaHei",
+        sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      overflow-wrap: anywhere;
+      font-variant-numeric: tabular-nums;
+    }
+    body.dark {
+      --bg: #101923;
+      --paper: #192737;
+      --ink: #edf5ff;
+      --dim: #afc2d9;
+      --edge: #344457;
+      --teal: #67e5ca;
+      --mint: #123d3b;
+      --warn: #ffce84;
+      --amber: #45321c;
+      --a: #90bbff;
+      color-scheme: dark;
+    }
+    a {
+      text-decoration: none;
+      color: var(--a);
+    }
+    button,
+    input,
+    select,
+    .btn {
+      font: inherit;
+      background: var(--paper);
+      border: 1px solid var(--edge);
+      border-radius: 8px;
+      padding: 7px 12px;
+      color: inherit;
+      cursor: pointer;
+    }
+    input {
+      cursor: text;
+    }
+    button:hover,
+    .btn:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+    :focus-visible {
+      outline: 3px solid #52a5ff;
+      outline-offset: 2px;
+    }
+    aside {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: 210px;
+      padding: 28px 16px;
+      background: var(--paper);
+      border-right: 1px solid var(--edge);
+      overflow: auto;
+    }
+    .logo,
+    .line,
+    header,
+    .tools,
+    .metric label,
+    nav a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-size: 18px;
+      font-weight: 700;
+      padding-left: 10px;
+      letter-spacing: 0.3px;
+    }
+    .logo svg {
+      width: 32px;
+      height: 32px;
+    }
+    small,
+    .dim,
+    dt,
+    label {
+      color: var(--dim);
+      font-size: 13px;
+    }
+    aside small {
+      display: block;
+      margin: 26px 12px 10px;
+      letter-spacing: 1px;
+    }
+    nav a {
+      color: var(--dim);
+      padding: 10px 14px;
+      border-radius: 9px;
+      margin: 3px 0;
+    }
+    nav a.active,
+    nav a:hover {
+      background: var(--mint);
+      color: var(--teal);
+      font-weight: 600;
+    }
+    nav i {
+      font:
+        12px Consolas,
+        monospace;
+    }
+    main,
+    header {
+      margin-left: 210px;
+    }
+    header {
+      background: var(--paper);
+      border-bottom: 1px solid var(--edge);
+      padding: 13px 3%;
+      position: sticky;
+      top: 0;
+      z-index: 3;
+    }
+    header b {
+      margin-right: auto;
+    }
+    main {
+      padding: 26px 3% 70px;
+    }
+    .wrap {
+      max-width: 1490px;
+      margin: auto;
+    }
+    section,
+    .metric,
+    dialog {
+      background: var(--paper);
+      border: 1px solid var(--edge);
+      border-radius: 15px;
+      padding: 22px;
+      color: inherit;
+    }
+    section,
+    .kpis {
+      margin-bottom: 18px;
+    }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .kpis {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .metric {
+      padding: 16px 18px;
+    }
+    .metric b {
+      display: block;
+      font-size: clamp(19px, 1.65vw, 27px);
+      margin: 5px 0;
+      letter-spacing: -0.5px;
+    }
+    .metric label {
+      justify-content: space-between;
+    }
+    .metric svg {
+      width: 19px;
+      height: 19px;
+      color: var(--teal);
+    }
+    .hero {
+      background: radial-gradient(ellipse at 85% 100%, #19565e, transparent 60%), #112941;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 26px 32px;
+      border: 0;
+    }
+    .hero small {
+      color: #b4cedc;
+    }
+    .hero h1 {
+      font-size: 32px;
+      margin: 3px 0;
+    }
+    .hero p {
+      margin: 0 0 14px;
+      color: #d8e6f4;
+    }
+    .hero strong {
+      font:
+        600 12px Consolas,
+        monospace;
+      letter-spacing: 2px;
+      color: #71e1c7;
+    }
+    .hero svg {
+      width: 285px;
+      max-width: 40%;
+      height: auto;
+    }
+    h2 {
+      font-size: 18px;
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h2:before {
+      content: "";
+      height: 17px;
+      width: 4px;
+      border-radius: 3px;
+      background: #12ad94;
+    }
+    h3 {
+      font-size: 15px;
+      margin: 16px 0 6px;
+    }
+    .line {
+      justify-content: space-between;
+    }
+    .pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      display: inline-block;
+      background: var(--mint);
+      color: var(--teal);
+      white-space: nowrap;
+    }
+    .warn {
+      color: var(--warn);
+      background: var(--amber);
+    }
+    .neutral {
+      color: var(--dim);
+      background: var(--bg);
+    }
+    .primary {
+      background: #00766c;
+      color: white;
+      border-color: transparent;
+    }
+    .primary:hover {
+      background: #005a53;
+      color: white;
+    }
+    .note {
+      display: flex;
+      align-items: baseline;
+      color: inherit;
+      gap: 10px;
+      padding: 9px 0;
+      border-top: 1px solid var(--edge);
+    }
+    .note:hover {
+      color: var(--teal);
+    }
+    .note:after {
+      content: "↗";
+      margin-left: auto;
+      color: var(--dim);
+    }
+    .note .pill {
+      flex: none;
+    }
+    dl {
+      margin: 0;
+    }
+    /* Keep every navigation destination in normal document flow. */
+    @media screen {
+      #root > section { margin-bottom: var(--gutter); }
+      #root > section > dl, #root > section > details > dl {
+        display:grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 385px),1fr));
+        column-gap:clamp(24px,3vw,48px);
+      }
+      #root dl > div.wide { grid-column: 1 / -1; }
+      #root dl > div { grid-template-columns: min(34%, 145px) minmax(0,1fr); }
+      #root dd { overflow-wrap:anywhere; }
+      #root section > details { margin-top: 0; border-top: 1px solid var(--edge); }
+      #root section > details > summary { padding: 10px 0; }
+      #root section > details:last-child:not([open]) > summary { padding-bottom: 0; }
+      #target > p, #counts > p { margin: 6px 0 12px; color: var(--dim); }
+      #target > a, #resources > small, #network > button { display:inline-block; margin: 10px 0; }
+      #resources > .bar { margin-bottom: 14px; }
+    }
+    dl > div {
+      display: grid;
+      grid-template-columns: 32% 1fr;
+      gap: 10px;
+      border-top: 1px solid var(--edge);
+      padding: 9px 0;
+    }
+    dd {
+      margin: 0;
+      white-space: pre-wrap;
+    }
+    summary {
+      cursor: pointer;
+      color: var(--a);
+      padding: 9px 0;
+    }
+    details {
+      margin-top: 8px;
+    }
+    pre,
+    code {
+      font:
+        13px/1.65 Consolas,
+        monospace;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    pre {
+      background: var(--bg);
+      padding: 14px;
+      border-radius: 8px;
+      max-height: 350px;
+      overflow: auto;
+    }
+    .bar {
+      height: 7px;
+      background: var(--edge);
+      border-radius: 6px;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+    .bar i {
+      display: block;
+      background: #15ad99;
+      height: 100%;
+      border-radius: 6px;
+    }
+    .tools {
+      margin: 12px 0;
+    }
+    .tools input {
+      flex: 1 1 180px;
+    }
+    .scroll {
+      overflow: auto;
+      max-height: 620px;
+    }
+    table {
+      border-collapse: separate;
+      border-spacing: 0;
+      width: 100%;
+      font-size: 13px;
+      text-align: left;
+    }
+    td,
+    th {
+      border-bottom: 1px solid var(--edge);
+      padding: 10px 9px;
+    }
+    th {
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      z-index: 1;
+      white-space: nowrap;
+    }
+    th button,
+    .link {
+      background: transparent;
+      color: var(--a);
+      border: 0;
+      padding: 0;
+      text-align: left;
+    }
+    td:nth-child(2) {
+      min-width: 180px;
+    }
+    tbody tr:hover,
+    .focus {
+      background: var(--mint);
+    }
+    dialog {
+      max-width: min(740px, 95vw);
+      width: 100%;
+      max-height: 88vh;
+      overflow: auto;
+    }
+    dialog::backdrop {
+      background: #091a3088;
+    }
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #15364a;
+      color: white;
+      border-radius: 10px;
+      padding: 12px 22px;
+      z-index: 10;
+    }
+    #toast:empty,
+    [hidden] {
+      display: none !important;
+    }
+    #apps.full {
+      position: fixed;
+      inset: 10px;
+      z-index: 5;
+      overflow: auto;
+    }
+    #apps.full .scroll {
+      max-height: 70vh;
+    }
+    @media (max-width: 1190px) {
+      aside {
+        width: 170px;
+        padding: 20px 8px;
+      }
+      main,
+      header {
+        margin-left: 170px;
+      }
+      .kpis {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .logo {
+        font-size: 16px;
+      }
+      header {
+        position: static;
+      }
+    }
+    @media (max-width: 900px) {
+      aside {
+        position: static;
+        width: auto;
+        padding: 8px 12px;
+      }
+      .logo,
+      aside small {
+        display: none;
+      }
+      nav {
+        display: flex;
+        overflow: auto;
+      }
+      nav a {
+        flex: none;
+        padding: 6px 10px;
+      }
+      header,
+      main {
+        margin: 0;
+      }
+      .hero {
+        padding: 20px;
+      }
+      .hero h1 {
+        font-size: 25px;
+      }
+      section {
+        padding: 16px;
+      }
+      header b {
+        width: 100%;
+      }
+      main {
+        padding: 14px;
+      }
+    }
+    @media (max-width: 560px) {
+      .hero svg {
+        display: none;
+      }
+      .metric {
+        padding: 12px;
+      }
+      .kpis {
+        gap: 8px;
+      }
+      .metric b {
+        font-size: 18px;
+      }
+      .metric svg {
+        display: none;
+      }
+      .tools > * {
+        flex: auto;
+      }
+      header {
+        gap: 6px;
+      }
+      button,
+      .btn {
+        padding: 7px 9px;
+      }
+      .note {
+        font-size: 13px;
+      }
+      dl > div {
+        grid-template-columns: 33% 1fr;
+      }
+    }
+    @media (max-width: 350px) {
+      .kpis {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media print {
+      body,
+      body.dark {
+        --bg: white;
+        --ink: #111;
+        --paper: white;
+        --dim: #444;
+        --edge: #ddd;
+        --a: #222;
+        --teal: #15483c;
+        color-scheme: light;
+        font-size: 11px;
+      }
+      aside,
+      header,
+      .tools,
+      button:not(.link),
+      #toast,
+      dialog,
+      .noprint {
+        display: none !important;
+      }
+      main {
+        margin: 0;
+        padding: 0;
+      }
+      .hero,
+      .hero p,
+      .hero small,
+      .hero strong {
+        background: white;
+        color: black;
+      }
+      .hero svg {
+        display: none;
+      }
+      .scroll,
+      pre {
+        max-height: none;
+        overflow: visible;
+      }
+      section {
+        margin: 8px 0;
+        padding: 10px;
+      }
+      h2 {
+        break-after: avoid;
+      }
+      tr,
+      dl > div,
+      .metric {
+        break-inside: avoid;
+      }
+      th {
+        position: static;
+      }
+      table {
+        table-layout: fixed;
+        font-size: 10px;
+      }
+      th button {
+        display: inline !important;
+        white-space: normal;
+        font-size: 10px;
+      }
+      td,
+      th {
+        padding: 4px;
+      }
+      #apps.full {
+        position: static;
+      }
+      #apps.full .scroll {
+        max-height: none;
+      }
+      .brief section:not(.hero):not(#diagnosis):not(#target),
+      .brief footer {
+        display: none;
+      }
+      .brief #target {
+        display: block !important;
+      }
+      .brief #diagnosis {
+        display: block;
+      }
+      .brief details {
+        display: none;
+      }
+      .brief .kpis {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+  /* PERFORMANCE_STYLE */
+  </style>
+  <aside>
+    <div class="logo">
+      <svg viewBox="0 0 32 32">
+        <rect width="32" height="32" rx="9" fill="#00766c" />
+        <path
+          d="M5 17h6l3-8 4 14 3-6h6"
+          stroke="white"
+          stroke-width="2.3"
+          fill="none"
+          stroke-linejoin="round"
+        /></svg
+      >环境诊断
+    </div>
+    <small>ANDROID   ·   3.1</small>
+    <nav></nav>
+    <small id="mode"></small>
+  </aside>
+  <header>
+    <b>Android 设备环境报告</b>
+    <div id="actions" class="line"></div>
+    <button id="search">查找 /</button><button id="theme">深色</button><button id="print">打印</button
+    ><button class="primary" id="copy">复制摘要</button>
+  </header>
+  <main><div class="wrap" id="root"></div></main>
+  <dialog id="dialog"></dialog>
+  <div role="status" id="toast"></div>
+  <noscript>本地交互报告需要启用 JavaScript。</noscript>
+  <script id="payload" type="application/json">
+    __REPORT_PAYLOAD__
+  </script>
+  <script>
+    "use strict";
+    const D = JSON.parse(document.getElementById("payload").textContent);
+    const $ = (id) => document.getElementById(id),
+      e = (x) =>
+        String(x ?? "").replace(
+          /[&<>"']/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+        );
+    const {
+      device_basic: d,
+      screen: s,
+      hardware_and_runtime: h,
+      network_and_runtime: n,
+      packages: P = [],
+      shared,
+      extra: X = {},
+      security_and_dev: S = {},
+      capture: C = {},
+    } = D;
+    const w = n.wifi,
+      b = n.battery,
+      m = h.memory_kib || {},
+      st =
+        h.storage.find((x) => x.mounted_on === "/data") ||
+        h.storage.find((x) => x.mounted_on === "/storage/emulated") ||
+        h.storage[0] ||
+        {};
+    const missing = (x) => x == null || x === "" || x === "null",
+      val = (x, u = "") => (missing(x) ? (x === "null" ? "未设置" : "未知") : x + u),
+      yn = (x) =>
+        missing(x)
+          ? val(x)
+          : [true, "1", "true", 1].includes(x)
+            ? "已开启"
+            : [false, "0", "false", 0].includes(x)
+              ? "已关闭"
+              : x;
+    const pill = (x, cls = "") => '<span class="pill ' + cls + '">' + e(x) + "</span>",
+      kv = (o) =>
+        "<dl>" +
+        Object.entries(o)
+          .map(([k,v]) => {
+            const value=String(val(v));
+            const wide=value.length>40 || value.includes("\n");
+            return '<div'+(wide?' class="wide"':'')+'><dt>'+e(k)+'</dt><dd>'+e(value)+'</dd></div>';
+          })
+          .join("") +
+        "</dl>";
+    const details = (t, x) => "<details><summary>" + e(t) + "</summary>" + x + "</details>",
+      raw = (t, x) => details(t, "<pre>" + e(x || "未采集") + "</pre>");
+    const bar = (p) =>
+      Number.isFinite(p)
+        ? '<div class="bar"><i style="width:' + Math.min(100, Math.max(0, p)) + '%"></i></div>'
+        : "";
+    const nav = [["overview", "环境概览"]],
+      section = (id, title, body) => {
+        nav.push([id, title]);
+        return '<section id="' + id + '"><h2>' + title + "</h2>" + body + "</section>";
+      };
+    const gib = (x) => (x == null ? "未知" : (x / 1024).toFixed(2) + " GiB"),
+      size = (x) => val(x).replace("x", " × "),
+      model = [d.brand, d.model].filter(Boolean).join(" "),
+      dir = { land: "横屏", port: "竖屏" }[s.orientation] || "方向未知";
+    const app = X["分析包名"] || n.foreground?.split("/")[0],
+      pkg = P.find((p) => p.package_name === app) || {},
+      stamp =
+        D.collected_at.slice(0, 19).replace("T", " ") + (shared ? "" : " " + D.collected_at.slice(-6));
+    const title = model + " · Android " + val(d.android_version),
+      load = n.load?.split(",")[0],
+      density = s.override_density_dpi || s.physical_density_dpi;
+    document.title = title + " · " + (shared ? "脱敏摘要" : "环境报告");
+    const icons = [
+      "M2 4h20v14H2z M8 22h8 M12 18v4",
+      "M5 5h14v14H5z M9 9h6v6H9z M9 2v3 M15 2v3 M9 19v3 M15 19v3 M2 9h3 M19 9h3 M2 15h3 M19 15h3",
+      "M2 6h18v12H2z M22 10v4 M5 9v6 M8 9v6 M11 9v6",
+      "M2 8Q12 0 22 8 M5 12Q12 6 19 12 M8 16Q12 12 16 16 M12 20h.1",
+    ];
+    const metric = (i, t, v, sub) =>
+      '<div class="metric"><label>' +
+      t +
+      '<svg viewBox="0 0 24 24"><path d="' +
+      icons[i] +
+      '" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></label><b>' +
+      e(v) +
+      "</b><small>" +
+      e(sub) +
+      "</small></div>";
+    const option = (k, v) =>
+      ({
+        导航模式: { 0: "三键", 1: "双键", 2: "手势" },
+        定位模式: { 0: "关闭", 1: "仅设备", 2: "节电", 3: "高精度" },
+        勿扰模式: { 0: "关闭", 1: "仅优先通知", 2: "完全静音", 3: "仅闹钟" },
+      })[k]?.[v] ?? v;
+    const permissions = (X["权限记录"] || "")
+      .split("\\n")
+      .filter((l) =>
+        /ACCESS_(FINE|COARSE|BACKGROUND)_LOCATION|POST_NOTIFICATIONS|RECORD_AUDIO|BLUETOOTH_CONNECT/.test(
+          l,
+        ),
+      )
+      .map(
+        (l) =>
+          l.split(":")[0].replace("android.permission.", "") +
+          "　" +
+          (l.includes("granted=true") ? "已授予" : "未授予"),
+      );
+    let out =
+      '<section id="overview" class="hero"><div><strong>ANDROID　 /　 ' +
+      (shared ? "SHARED" : "SNAPSHOT") +
+      "</strong><h1>" +
+      e(model) +
+      "</h1><p>" +
+      e(
+        [
+          "Android " + val(d.android_version),
+          "API " + val(d.sdk_int),
+          h.soc_model,
+          val(h.cpu_cores, " 核"),
+        ]
+          .filter(Boolean)
+          .join("　·　"),
+      ) +
+      "</p><small>" +
+      e(stamp) +
+      "　 /　" +
+      e(shared ? "脱敏摘要" : C.mode) +
+      "</small></div>" +
+      '<svg viewBox="0 0 300 150" fill="none" stroke="#7ee1d0"><g opacity=".38" stroke-dasharray="3 4"><path d="M0 25h300M0 125h300M55 0v150M246 0v150"/></g><rect x="22" y="12" width="80" height="126" rx="10" stroke-width="2"/><path d="M31 22h62v106H31z" opacity=".4"/><rect x="78" y="30" width="202" height="111" rx="12" fill="#123847" stroke-width="2"/><rect x="87" y="39" width="184" height="93" rx="5" fill="#194f59" stroke="none"/><path d="M99 94h33l12-18 15 34 20-57 14 41h13l10-14 10 14h33" stroke-width="3" stroke-linejoin="round"/><circle cx="258" cy="94" r="4" fill="#80f8d6"/></svg></section>';
+    out +=
+      '<div class="kpis">' +
+      metric(0, "当前显示", size(s.current_size), dir + " · " + val(density, " dpi")) +
+      metric(1, "可用内存", gib(h.mem_available_mb), "总计 " + gib(h.mem_total_mb)) +
+      metric(
+        2,
+        "电池电量",
+        val(b.level, "%"),
+        val(b.temperature_c, " °C") + (b.usb_powered === "true" ? " · USB 供电" : ""),
+      ) +
+      metric(
+        3,
+        "Wi-Fi 信号",
+        val(w.rssi, " dBm"),
+        val(w.frequency, " MHz") + (w.validated ? " · 已验证" : ""),
+      ) +
+      "</div>";
+
+    /* PERFORMANCE_VIEW */
+    const notes = D.findings.map(
+      ([id, k, v]) =>
+        '<a class="note" href="#' +
+        id +
+        '">' +
+        pill(k, k === "证据不足" ? "neutral" : "warn") +
+        e(v) +
+        "</a>",
+    );
+    out +=
+      section("diagnosis", "环境检查 · " + notes.length, notes.join("") || "未触发已有规则");
+    if (!shared)
+      out += section(
+        "target",
+        "应用快照",
+        pill(X["分析包名"] && app !== n.foreground?.split("/")[0] ? "指定分析" : "采集时前台") +
+          " <b>" +
+          e(val(app)) +
+          "</b><p>" +
+          e(val(n.foreground)) +
+          "</p>" +
+          kv({
+            版本: pkg.version_name,
+            版本代码: pkg.version_code,
+            "Target SDK": pkg.target_sdk,
+            应用区域: size(s.app_size),
+            "任务 ID": n.task,
+            窗口模式: s.window_mode,
+            "进程 PID": X["进程 PID"],
+          }) +
+          '<a href="#apps">查看应用清单 ↓</a>' +
+          raw("原始 Activity", n.top_activity) +
+          (permissions.length ? raw("关键权限 · " + permissions.length, permissions.join("\\n")) : ""),
+      );
+    else
+      out += section(
+        "counts",
+        "应用统计",
+        kv({
+          应用总数: D.packages_summary.total_count,
+          系统应用: D.packages_summary.system_count,
+          第三方应用: D.packages_summary.third_party_count,
+        }) + "<p>已移除应用清单、设备标识、网络地址与运行日志。</p>",
+      );
+    out +=
+      section(
+        "screen",
+        "显示与窗口",
+        kv({
+          物理规格: size(s.physical_size) + " · " + val(s.physical_density_dpi, " dpi"),
+          覆写规格:
+            [
+              s.override_size && size(s.override_size),
+              s.override_density_dpi && s.override_density_dpi + " dpi",
+            ]
+              .filter(Boolean)
+              .join(" · ") || "未见覆写",
+          当前显示: size(s.current_size) + " · " + dir + " · " + val(s.rotation, "°"),
+          应用区域: size(s.app_size),
+          配置宽高: val(s.width_dp) + " × " + val(s.height_dp, " dp"),
+          最小宽度: val(s.smallest_dp, " dp"),
+          字体缩放: val(s.font_scale, "×"),
+          窗口模式: s.window_mode,
+          ...(shared
+            ? {}
+            : {
+                夜间模式: s.night_mode,
+                状态栏: s.system_bars?.statusBars,
+                导航栏: s.system_bars?.navigationBars,
+                "物理 / 虚拟显示": val(s.physical_count) + " / " + val(s.virtual_count),
+                "逻辑显示 ID": s.display_ids?.join("、"),
+                主屏当前刷新率: val(s.current_hz, " Hz"),
+                主屏模式: s.detected_fps?.join(" / "),
+                开孔边距: s.cutout_insets,
+              }),
+        }) + (shared ? "" : raw("显示器及系统栏记录", [...s.display_devices, ...s.insets].join("\n"))),
+      );
+    out +=
+      section(
+        "resources",
+        "性能与存储",
+        '<div class="line"><b>内存占用估算</b><span>可用 ' +
+          gib(h.mem_available_mb) +
+          "</span></div>" +
+          bar(
+            h.mem_total_mb && h.mem_available_mb != null
+              ? 100 * (1 - h.mem_available_mb / h.mem_total_mb)
+              : NaN,
+          ) +
+          '<div class="line"><b>存储已用 ' +
+          e(val(st.use_percent)) +
+          "</b><span>可用 " +
+          e(val(st.avail)) +
+          "</span></div>" +
+          bar(parseFloat(st.use_percent)) +
+          kv({
+            "已用 / 总计": val(st.used) + " / " + val(st.size),
+            "CPU 核心": h.cpu_cores,
+            平均负载: n.load,
+            ...(shared
+              ? {}
+              : {
+                  "可用 / 总 Swap":
+                    gib(m.SwapFree / 1024 || m.SwapFree) +
+                    " / " +
+                    gib(m.SwapTotal / 1024 || m.SwapTotal),
+                  运行时长: n.running_time,
+                  "GPU 驱动": h.gpu_renderer,
+                }),
+          }) +
+          "<small>平均负载按 1、5、15 分钟排列。存储采用 df 原始单位，不累加挂载点。</small>" +
+          (shared
+            ? ""
+            : raw(
+                "挂载明细",
+                h.storage
+                  .map((x) => x.mounted_on + "  " + x.filesystem + "  " + x.used + " / " + x.size)
+                  .join("\n"),
+              ) + details("内存明细 · KiB", kv(m))),
+      );
+    out +=
+      section(
+        "network",
+        "网络与电源",
+        kv({
+          "Wi-Fi 验证": w.validated == null ? "未知" : w.validated ? "已验证" : "未见验证标记",
+          频率: val(w.frequency, " MHz"),
+          信号强度: val(w.rssi, " dBm"),
+          ...(shared
+            ? {}
+            : {
+                "发送 / 接收链路": val(w.tx) + " / " + val(w.rx, " Mbps"),
+                "VPN 通道":
+                  n.vpn_active == null
+                    ? "无法确认"
+                    : n.vpn_active
+                      ? "检测到活动网络"
+                      : "当前记录未见活动 VPN",
+                默认网络: val(n.transport) + " · ID " + val(n.default_network),
+                全局代理: !n.proxy_setting ? "未知" : n.http_proxy ? "已配置" : "未配置",
+                电池状态: { 2: "充电中", 3: "放电中", 4: "未充电", 5: "已充满" }[b.status],
+                电池健康: { 2: "良好", 3: "过热", 4: "失效", 5: "过压", 6: "故障", 7: "过冷" }[b.health],
+                电压: val(b.voltage, " mV"),
+                "USB 供电": yn(b.usb_powered),
+                交流供电: yn(b.ac_powered),
+              }),
+          电量: val(b.level, "%"),
+          电池温度: val(b.temperature_c, " °C"),
+        }) + (shared ? "" : '<button class="noprint" id="private">查看网络地址与设备标识</button>'),
+      );
+    out +=
+      section(
+        "system",
+        "系统与硬件",
+        kv({
+          系统版本: val(d.android_version) + " · API " + val(d.sdk_int),
+          安全补丁: d.security_patch,
+          "Build ID": d.build_id,
+          芯片: h.soc_model,
+          硬件层传感器: h.hardware_sensor_count,
+          系统枚举条目: h.sensor_count,
+          ...(shared
+            ? {}
+            : {
+                厂商版本: d.display_build,
+                编译时间: d.build_date,
+                "时区 / 语言": val(n.timezone) + " / " + val(n.locale),
+                WebView: n.webview_package,
+                GMS: n.gms_version,
+                ABI: h.abi_list,
+              }),
+        }) +
+          (shared
+            ? ""
+            : details(
+                "系统构建详情",
+                kv({
+                  内核: d.kernel_version,
+                  指纹: d.fingerprint,
+                  增量版本: d.incremental,
+                  厂商: h.soc_manufacturer,
+                }),
+              ) +
+              raw("传感器清单", h.sensors.map((x) => x.name + " · " + x.vendor).join("\n")) +
+              raw("系统声明能力", h.features.join("\n"))),
+      );
+    if (!shared) {
+      const scales = S.animation_scales || {},
+        extraRows = Object.entries(X).filter(([k, v]) => String(v).length < 70 && k !== "权限记录");
+      out +=
+        section(
+          "security",
+          "开发与安全",
+          kv({
+            构建类型: val(S.build_type) + " / " + val(S.build_tags),
+            SELinux: S.selinux_status,
+            "Verified Boot": S.verified_boot_state,
+            引导加载程序: { 1: "已锁定", 0: "未锁定" }[S.bootloader_flash_locked],
+            "su 路径": S.su_path || "未取得路径，无法据此判断 Root",
+            "USB 调试": yn(S.adb_enabled),
+            开发者选项: yn(S.developer_options_enabled),
+            窗口动画: val(scales.window, "×"),
+            过渡动画: val(scales.transition, "×"),
+            动画时长: val(scales.animator, "×"),
+            模拟位置旧设置: S.mock_location,
+            自动对时: yn(S.auto_time_sync),
+          }),
+        );
+      out +=
+        section(
+          "runtime",
+          "运行配置与权限",
+          extraRows.length
+            ? kv(
+                Object.fromEntries(
+                  extraRows.map(([k, v]) => [
+                    k,
+                    ["自动时区", "定位服务", "蓝牙", "省电模式", "自动旋转", "自动亮度"].includes(k)
+                      ? yn(v)
+                      : option(k, v),
+                  ]),
+                ),
+              ) +
+                Object.entries(X)
+                  .filter(([k, v]) => String(v).length >= 70 || k === "权限记录")
+                  .map(([k, v]) => raw(k, v))
+                  .join("")
+            : "历史快照未采集定位服务、音频、温控和应用权限。重新采集可补充这些信息。",
+        );
+      out += section(
+        "apps",
+        "应用清单 · " + P.length,
+        '<div class="tools"><input id="query" type="search" aria-label="包名或版本" placeholder="搜索包名、版本或安装来源"><select id="kind" aria-label="应用类型"><option value="">全部类型</option><option value="third">第三方</option><option value="system">系统</option><option value="time">时间异常</option><option value="target">分析对象</option></select><select id="sdk" aria-label="精确匹配 Target SDK"><option value="">全部 SDK</option>' +
+          [...new Set(P.map((p) => p.target_sdk).filter(Boolean))]
+            .sort((a, b) => b - a)
+            .map((v) => '<option value="' + Number(v) + '">SDK ' + Number(v) + "</option>")
+            .join("") +
+          '</select><button id="clear">重置</button><button id="csv">导出筛选 CSV</button><button id="full">全屏</button></div><p id="total" role="status"></p><div class="scroll"><table><thead><tr>' +
+          ["类型", "包名 ↗", "版本名称", "版本代码", "Target SDK", "最近更新"]
+            .map((t, i) => '<th scope="col"><button data-sort="' + i + '">' + t + " ↕</button></th>")
+            .join("") +
+          '</tr></thead><tbody id="rows"></tbody></table></div>',
+      );
+      const log = C.log || [],
+        counts = {};
+      for (const l of log) counts[l.state] = (counts[l.state] || 0) + 1;
+      out += section(
+        "quality",
+        "采集质量",
+        kv({
+          模式: C.mode,
+          采集器: C.version,
+          开始时间: C.start,
+          记录时间: stamp,
+          命令记录: log.length || "历史快照无命令日志",
+          ...counts,
+        }) +
+          "<small>命令成功仅表示有输出。非零返回也可能表示未命中。历史快照只解析保存的原始证据。</small>" +
+          raw("ADB 版本", C.adb) +
+          raw(
+            "命令及错误日志",
+            log
+              .map(
+                (l) => l.at + "　" + l.state + " [" + (l.code ?? "—") + "] " + l.command + " " + l.error,
+              )
+              .join("\n"),
+          ) +
+          details(
+            "原始数据索引",
+            "<p>同目录的 01 至 05 子目录依次保存系统属性、显示与硬件、网络与运行、安全设置和应用明细。06_performance 保存性能原始采样、进程 CSV 和可选截图。联网信息与设备标识仅供本地核查。</p>",
+          ),
+      );
+    }
+    $("root").innerHTML =
+      out +
+      '<footer class="dim">Android 环境报告　/　v3.1　 ·　' +
+      (shared ? "脱敏摘要，仍含型号与硬件配置" : "本地完整版含敏感信息，对外请使用 report_share.html") +
+      "</footer>";
+    if(D.performance) bindPerformance();
+    $("mode").textContent = shared ? "脱敏摘要" : "本地完整版 · 含敏感信息";
+    const glyphs={
+      overview:"M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+      gallery:"M3 5h18v14H3zM3 16l6-6 5 5 3-3 4 4 M16 9h.1",
+      trends:"M2 12h5l3-8 4 16 3-8h5",
+      processes:"M4 20V9h3v11zM11 20V4h3v16zM18 20v-7h3v7z",
+      commands:"M3 4h18v16H3zM7 9l3 3-3 3M13 15h4",
+      diagnosis:"M12 3a9 9 0 1 0 .01 0M8 12l3 3 5-6",
+      target:"M12 4a8 8 0 1 0 .01 0M12 9a3 3 0 1 0 .01 0M12 2v4M12 18v4M2 12h4M18 12h4",
+      screen:icons[0],resources:icons[1],network:icons[3],
+      system:"M6 2h12v20H6zM11 18h2",
+      security:"M12 2l8 3v6q0 7-8 11-8-4-8-11V5zM9 11l2 2 4-4",
+      runtime:"M4 6h5M13 6h7M4 12h10M18 12h2M4 18h3M11 18h9M9 4v4M14 10v4M7 16v4",
+      apps:"M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 17h6M17 14v6",
+      quality:"M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"
+    };
+    const navGroups={overview:"概览",gallery:"运行实测",trends:perf?.frames.length||perf?.monkey?"":"运行实测",diagnosis:"设备环境",apps:"应用与记录"};
+    document.querySelector("nav").innerHTML=nav.map(([id,t])=>
+      (navGroups[id]?'<div class="groupTitle">'+navGroups[id]+'</div>':'')+'<a href="#'+id+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(glyphs[id]||glyphs.overview)+'"/></svg>'+e(t.split(" ·")[0])+(id==="processes"||id==="apps"?'<span class="navCount">'+(id==="processes"?perf.processes.length:P.length)+'</span>':'')+'</a>').join("");
+    const rail = document.querySelector("aside");
+    const navBar = rail.querySelector("nav");
+    const toolbar = document.querySelector("header");
+    const links = [...navBar.querySelectorAll("a")];
+    const sections = links.map(link => $(link.hash.slice(1)));
+    let anchorTop = 16, lastNav, pending = false;
+    function navUpdate() {
+      pending = false;
+      const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2 && scrollY > 0;
+      let current = 0;
+      for (let i = 1; i < sections.length; i++) {
+        if (sections[i].getBoundingClientRect().top > anchorTop + 3) break;
+        current = i;
+      }
+      if (bottom) {
+        // Several final anchors may share a clamped scroll position on tall windows.
+        const requested = links.findIndex(a => a.hash === location.hash);
+        current = requested >= 0 && sections[requested].getBoundingClientRect().top >= anchorTop - 3
+          ? requested : sections.length - 1;
+      }
+      const active = links[current];
+      if (active === lastNav) return;
+      lastNav = active;
+      for (const link of links) {
+        link.classList.toggle("active", link === active);
+        if (link === active) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      }
+      const rect = active.getBoundingClientRect();
+      if (getComputedStyle(rail).position === "fixed") {
+        if (rect.top < 0 || rect.bottom > innerHeight)
+          rail.scrollTop += rect.top - innerHeight / 2;
+      } else {
+        const area = navBar.getBoundingClientRect();
+        if (rect.left < area.left || rect.right > area.right)
+          navBar.scrollLeft += rect.left - area.left - (area.width - rect.width) / 2;
+      }
+    }
+    function scheduleNav() {
+      if (!pending) {
+        pending = true;
+        requestAnimationFrame(navUpdate);
+      }
+    }
+    function measureHeader() {
+      // The desktop toolbar and mobile tab strip stick at different breakpoints.
+      anchorTop = 16 + [toolbar,rail].reduce((height, el) =>
+        getComputedStyle(el).position === "sticky" ? height + el.offsetHeight : height, 0);
+      document.documentElement.style.setProperty("--anchor-top", anchorTop + "px");
+      lastNav = null;
+      navUpdate();
+    }
+    addEventListener("scroll", scheduleNav, {passive:true});
+    addEventListener("hashchange", scheduleNav);
+    addEventListener("resize", measureHeader);
+    if (typeof ResizeObserver !== "undefined") {
+      const sizes = new ResizeObserver(measureHeader);
+      sizes.observe(toolbar);
+      sizes.observe(rail);
+      new ResizeObserver(scheduleNav).observe($("root"));
+    }
+    measureHeader();
+    function modal(title, body) {
+      const el = $("dialog");
+      el.innerHTML =
+        '<div class="line"><h2>' + e(title) + '</h2><button id="close">关闭</button></div>' + body;
+      $("close").onclick = () => el.close();
+      if(!el.open)el.showModal();
+    }
+    function save(name, data) {
+      const a = document.createElement("a");
+      a.download = name;
+      a.href = URL.createObjectURL(new Blob([data], { type: "application/octet-stream" }));
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    }
+    $("search").onclick = () => {
+      modal(
+        "查找字段与应用",
+        '<input type="search" id="find" aria-label="查找字段与应用" placeholder="输入字段、配置或包名" style="width:100%"><div id="hits"></div>',
+      );
+      const fieldRows = [...document.querySelectorAll("main dl>div")];
+      $("find").oninput = () => {
+        const q = $("find").value.trim().toLowerCase();
+        const hits = q
+          ? fieldRows.filter((row) => row.textContent.toLowerCase().includes(q)).slice(0, 30)
+          : [];
+        const apps = q ? P.filter((p) => p.package_name.toLowerCase().includes(q)).slice(0, 12) : [];
+        $("hits").innerHTML =
+          hits
+            .map(
+              (el, i) =>
+                '<button class="note" data-row="' +
+                i +
+                '">' +
+                e(
+                  el.querySelector("dt").textContent +
+                    " · " +
+                    el.querySelector("dd").textContent.slice(0, 65),
+                ) +
+                "</button>",
+            )
+            .join("") +
+            apps
+              .map(
+                (p, i) => '<button class="note" data-pkg="' + i + '">' + e(p.package_name) + "</button>",
+              )
+              .join("") || (q ? "未找到匹配项" : "");
+        $("hits").onclick = (ev) => {
+          const btn = ev.target.closest("button");
+          if (!btn) return;
+          $("dialog").close();
+          if (btn.dataset.pkg != null) {
+            $("clear").click();
+            $("query").value = apps[btn.dataset.pkg].package_name;
+            $("query").oninput();
+            $("apps").scrollIntoView();
+          } else {
+            const row = hits[btn.dataset.row];
+            if (row.closest("details")) row.closest("details").open = true;
+            row.scrollIntoView({ block: "center" });
+            row.animate?.([{ background: "var(--mint)" }, { background: "transparent" }], 1800);
+          }
+        };
+      };
+      $("find").focus();
+    };
+    addEventListener("keydown", (ev) => {
+      if (
+        ev.key === "/" &&
+        !ev.ctrlKey &&
+        !$("dialog").open &&
+        !["INPUT", "SELECT"].includes(ev.target.tagName)
+      ) {
+        ev.preventDefault();
+        $("search").click();
+      }
+    });
+    const summary = [
+      "# " + title,
+      stamp,
+      dir + " " + size(s.current_size) + " · " + val(density, " dpi"),
+      "应用区域 " + size(s.app_size),
+      "内存可用 " + gib(h.mem_available_mb),
+      "存储可用 " + val(st.avail),
+      ...(app ? [app + " " + val(pkg.version_name)] : []),
+      ...D.findings.map((f) => "- " + f[2]),
+    ].join("\n");
+    async function copy(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        $("toast").textContent = "已复制";
+        setTimeout(() => ($("toast").textContent = ""), 1900);
+      } catch {
+        modal("请手动复制", "<pre>" + e(text) + "</pre>");
+      }
+    }
+    $("copy").onclick = () => copy(summary);
+    $("theme").onclick = () => {
+      $("theme").textContent = document.body.classList.toggle("dark") ? "浅色" : "深色";
+    };
+    $("print").onclick = () => {
+      modal(
+        "打印或保存为 PDF",
+        '<div class="tools"><button id="brief">摘要</button><button id="all">完整报告（含当前筛选）</button></div>',
+      );
+      for (const id of ["brief", "all"])
+        $(id).onclick = () => {
+          $("dialog").close();
+          document.body.classList.toggle("brief", id === "brief");
+          window.print();
+          document.body.classList.remove("brief");
+        };
+    };
+
+    if (!shared) {
+      $("actions").innerHTML =
+        '<a class="btn" href="report_share.html">脱敏版 ↗</a><button id="diff">对比</button><button id="md">Markdown</button>';
+      $("md").onclick = () => save("environment.md", summary);
+      $("private").onclick = () =>
+        modal(
+          "本地敏感数据",
+          kv({
+            ...D.identifiers,
+            IPv4: n.ipv4_interfaces.map((x) => x.interface + " " + x.cidr).join("\n"),
+            IPv6: w.ipv6,
+            DNS: w.dns,
+            网关: w.gateway,
+            代理: n.http_proxy,
+          }),
+        );
+      const fields = [
+        "is_system",
+        "package_name",
+        "version_name",
+        "version_code",
+        "target_sdk",
+        "last_update_time",
+      ];
+      let sort = -1,
+        sign = 1,
+        visible = [];
+      const bad = (p) => p.suspect_update || p.suspect_install || p.reversed_time;
+      function filter() {
+        const q = $("query").value.trim().toLowerCase(),
+          type = $("kind").value,
+          sdk = $("sdk").value;
+        visible = P.filter(
+          (p) =>
+            (!q ||
+              [p.package_name, p.version_name, p.version_code, p.installer].some((x) =>
+                String(x ?? "")
+                  .toLowerCase()
+                  .includes(q),
+              )) &&
+            (!sdk || String(p.target_sdk) === sdk) &&
+            (!type ||
+              {
+                system: p.is_system,
+                third: p.is_system === false,
+                time: bad(p),
+                target: p.package_name === app,
+              }[type]),
+        );
+        document.querySelectorAll("[data-sort]").forEach((el, i) => {
+          const active = i === sort;
+          el.parentElement.setAttribute(
+            "aria-sort",
+            active ? (sign === 1 ? "ascending" : "descending") : "none",
+          );
+          el.textContent = el.textContent.slice(0, -1) + (active ? (sign === 1 ? "↑" : "↓") : "↕");
+        });
+        const key = fields[sort];
+        if (key)
+          visible.sort(
+            (a, b) =>
+              sign * String(a[key] ?? "").localeCompare(String(b[key] ?? ""), "zh", { numeric: true }),
+          );
+        $("total").textContent = visible.length
+          ? "显示 " +
+            visible.length +
+            " / " +
+            P.length +
+            "　·　" +
+            visible.filter(bad).length +
+            " 条时间待核实　·　点击包名查看详情"
+          : "没有匹配的应用，请重置筛选";
+        $("rows").innerHTML = visible
+          .map(
+            (p, i) =>
+              '<tr class="' +
+              (p.package_name === app ? "focus" : "") +
+              '"><td>' +
+              pill(
+                p.is_system == null ? "未知" : p.is_system ? "系统" : "第三方",
+                p.is_system ? "neutral" : "",
+              ) +
+              '</td><td><button class="link" data-index="' +
+              i +
+              '"><code>' +
+              e(p.package_name) +
+              "</code></button></td>" +
+              [p.version_name, p.version_code, p.target_sdk]
+                .map((x) => "<td>" + e(val(x)) + "</td>")
+                .join("") +
+              "<td>" +
+              (p.suspect_update || p.reversed_time
+                ? pill("时间待核实", "warn")
+                : e(val(p.last_update_time))) +
+              "</td></tr>",
+          )
+          .join("");
+        $("rows").closest(".scroll").scrollTop = 0;
+      }
+      for (const id of ["query", "kind", "sdk"]) $(id).oninput = filter;
+      $("clear").onclick = () => {
+        for (const id of ["query", "kind", "sdk"]) $(id).value = "";
+        sort = -1;
+        filter();
+      };
+      document.querySelectorAll("[data-sort]").forEach(
+        (btn) =>
+          (btn.onclick = () => {
+            let i = +btn.dataset.sort;
+            sign = sort === i ? -sign : 1;
+            sort = i;
+            filter();
+          }),
+      );
+      $("rows").onclick = (ev) => {
+        let btn = ev.target.closest("[data-index]");
+        if (!btn) return;
+        const p = visible[+btn.dataset.index];
+        modal(
+          p.package_name,
+          (bad(p)
+            ? pill(p.reversed_time ? "更新早于安装，原始值待核实" : "疑似默认时间，原始值待核实", "warn")
+            : "") +
+            kv({
+              版本名称: p.version_name,
+              版本代码: p.version_code,
+              "Target SDK": p.target_sdk,
+              "Min SDK": p.min_sdk,
+              安装来源: p.installer,
+              首次安装: p.first_install_time,
+              最近更新: p.last_update_time,
+              代码路径: p.apk_path,
+              ABI: p.abi,
+              "应用 ID": p.app_id,
+              UID: p.uid,
+              启用设置: { 0: "系统默认", 1: "启用", 2: "停用", 3: "用户停用", 4: "使用前停用" }[
+                p.enabled
+              ],
+              可调试: yn(p.debuggable),
+            }) +
+            '<button id="pkgcopy">复制包名</button>',
+        );
+        $("pkgcopy").onclick = () => copy(p.package_name);
+      };
+      $("full").onclick = () => {
+        $("full").textContent = $("apps").classList.toggle("full") ? "退出全屏" : "全屏";
+      };
+      addEventListener("keydown", (ev) => {
+        if (ev.key === "Escape" && !$("dialog").open && $("apps").classList.contains("full"))
+          $("full").click();
+      });
+      $("csv").onclick = () => {
+        const keys = [
+          ...fields,
+          "installer",
+          "first_install_time",
+          "suspect_update",
+          "suspect_install",
+          "reversed_time",
+        ];
+        save(
+          "packages.csv",
+          "\ufeff" +
+            [keys, ...visible.map((p) => keys.map((k) => p[k]))]
+              .map((row) =>
+                row
+                  .map(
+                    (x) =>
+                      '"' +
+                      String(x ?? "")
+                        .replace(/^[\s]*[=+@-]/, "'$&")
+                        .replaceAll('"', '""') +
+                      '"',
+                  )
+                  .join(","),
+              )
+              .join("\r\n"),
+        );
+      };
+      filter();
+      $("diff").onclick = () => {
+        modal(
+          "环境对比",
+          '选择另一份采集目录里的 summary.json 作为基线。文件仅在本机读取。<p><input aria-label="基线文件" id="base" type="file" accept=".json"></p><div id="result"></div>',
+        );
+        $("base").onchange = async (ev) => {
+          try {
+            const base = JSON.parse(await ev.target.files[0].text());
+            if (!base.device_basic || !Array.isArray(base.packages)) throw Error();
+            const changes = [];
+            for (const [group, keys] of Object.entries({
+              device_basic: "model android_version sdk_int security_patch fingerprint",
+              screen:
+                "physical_size override_size override_density_dpi current_size rotation font_scale night_mode",
+              network_and_runtime: "locale timezone webview_package gms_version",
+              security_and_dev: "adb_enabled developer_options_enabled verified_boot_state",
+            })) {
+              for (const k of keys.split(" ")) {
+                let a = base[group]?.[k],
+                  b = D[group][k];
+                if (String(a ?? "") !== String(b ?? "")) changes.push([k, val(a), val(b)]);
+              }
+            }
+            const versions = (data) =>
+                new Map(
+                  data.packages.map((p) => [
+                    p.package_name,
+                    val(p.version_name) + " / " + val(p.version_code),
+                  ]),
+                ),
+              a = versions(base),
+              b = versions(D);
+            for (const k of new Set([...a.keys(), ...b.keys()]))
+              if (a.get(k) !== b.get(k)) changes.push([k, a.get(k) || "未列出", b.get(k) || "未列出"]);
+            $("result").innerHTML =
+              "<p>已比较系统、显示、语言、核心组件、开发设置和应用版本。共 " +
+              changes.length +
+              " 项差异。</p><table><thead><tr><th>字段</th><th>基线</th><th>当前</th></tr></thead><tbody>" +
+              changes
+                .map((row) => "<tr>" + row.map((x) => "<td>" + e(x) + "</td>").join("") + "</tr>")
+                .join("") +
+              "</tbody></table>";
+          } catch {
+            $("result").textContent = "无法读取，请选择有效的 summary.json";
+          }
+        };
+      };
+    }
+  </script>
+</html>
